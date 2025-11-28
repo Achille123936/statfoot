@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatistik Avanse | StatFoot HAITI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        /* Variables et reset */
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #d52b1e;
+            --accent: #f8c300;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f2a4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b32116;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Nouvo styles ajoute */
+        
+        /* Loading indicator */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Notification system */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-left: 4px solid var(--primary);
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            z-index: 1100;
+            display: none;
+            max-width: 350px;
+        }
+        
+        .notification.success {
+            border-left-color: var(--success);
+        }
+        
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+        
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+        
+        /* Favorite teams */
+        .favorite-teams {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .favorite-team {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .favorite-team:hover {
+            background: #e9ecef;
+        }
+        
+        .favorite-team.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Export options modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .export-option {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .export-option:hover {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+        
+        .export-option.selected {
+            border-color: var(--primary);
+            background: rgba(26, 60, 110, 0.1);
+        }
+        
+        /* Real-time indicators */
+        .real-time-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--success);
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Controls */
+        .controls {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .form-group select, .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .export-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chart-btn {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chart-btn:hover {
+            background: var(--light);
+        }
+
+        /* Advanced Analytics */
+        .analytics-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .analytics-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .analytics-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metric-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .metric-name {
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Player Comparison */
+        .comparison-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .comparison-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        /* Team Analysis */
+        .team-analysis {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .team-stat {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .team-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .team-stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-actions {
+                justify-content: center;
+            }
+            
+            .comparison-charts {
+                grid-template-columns: 1fr;
+            }
+            
+            .favorite-teams {
+                justify-content: center;
+            }
+            
+            .export-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 30px 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .stats-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                padding: 15px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .export-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification System -->
+    <div id="notification" class="notification">
+        <div id="notification-message"></div>
+    </div>
+    
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ekspòte Done</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="export-options">
+                <div class="export-option" data-format="pdf">
+                    <i class="fas fa-file-pdf fa-2x"></i>
+                    <p>PDF Rapò</p>
+                </div>
+                <div class="export-option" data-format="excel">
+                    <i class="fas fa-file-excel fa-2x"></i>
+                    <p>Excel Done</p>
+                </div>
+                <div class="export-option" data-format="csv">
+                    <i class="fas fa-file-csv fa-2x"></i>
+                    <p>CSV Done</p>
+                </div>
+                <div class="export-option" data-format="image">
+                    <i class="fas fa-image fa-2x"></i>
+                    <p>Ekspòtasyon Graf</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="export-range">Peryòd Rapò a</label>
+                <select id="export-range">
+                    <option value="current">Filtre Kouran</option>
+                    <option value="season">Sezon Antye</option>
+                    <option value="custom">Peryòd Pèsonalize</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                <i class="fas fa-download"></i> Jenere Rapò
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/50x50/1a3c6e/ffffff?text=SF" alt="StatFoot Logo">
+                <h1>STATFOOT <span>HAITI</span></h1>
+            </div>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dakèy</a></li>
+                    <li><a href="matches.html"><i class="fas fa-calendar-alt"></i> Match</a></li>
+                    <li><a href="classement.html"><i class="fas fa-table"></i> Klasman</a></li>
+                    <li><a href="stats.html"><i class="fas fa-chart-bar"></i> Estatistik</a></li>
+                    <li><a href="stats-avanse.html" class="active"><i class="fas fa-chart-line"></i> Estatistik Avanse</a></li>
+                    <li><a href="equipes.html"><i class="fas fa-users"></i> Ekip</a></li>
+                    <li><a href="joueurs.html"><i class="fas fa-user"></i> Jwè</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <div class="section-header">
+                <h1 class="section-title">
+                    <i class="fas fa-chart-line"></i> Estatistik Avanse
+                    <span class="real-time-indicator" id="realTimeIndicator" style="display: none;">
+                        <span class="pulse"></span> Done Tan Reyèl
+                    </span>
+                </h1>
+                <div class="export-actions">
+                    <button class="btn btn-primary" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Ekspòte Rapò
+                    </button>
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Rafrechi Done
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loadingIndicator">
+                <div class="loading-spinner"></div>
+                <p>Chargement done yo...</p>
+            </div>
+
+            <!-- Favorite Teams -->
+            <div class="favorite-teams" id="favoriteTeams">
+                <div class="favorite-team active" data-team="all">
+                    <i class="fas fa-star"></i>
+                    <span>Tout Ekip yo</span>
+                </div>
+                <div class="favorite-team" data-team="Violette AC">
+                    <i class="fas fa-star"></i>
+                    <span>Violette AC</span>
+                </div>
+                <div class="favorite-team" data-team="AS Cavaly">
+                    <i class="fas fa-star"></i>
+                    <span>AS Cavaly</span>
+                </div>
+                <div class="favorite-team" data-team="Racing CH">
+                    <i class="fas fa-star"></i>
+                    <span>Racing CH</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label for="season-select">Sezon</label>
+                        <select id="season-select">
+                            <option value="2023-2024">2023-2024</option>
+                            <option value="2022-2023">2022-2023</option>
+                            <option value="2021-2022">2021-2022</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-select">Ekip</label>
+                        <select id="team-select">
+                            <option value="">Tout Ekip yo</option>
+                            <option value="Violette AC">Violette AC</option>
+                            <option value="AS Cavaly">AS Cavaly</option>
+                            <option value="Racing CH">Racing CH</option>
+                            <option value="Tempête FC">Tempête FC</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="player-select">Jwè</label>
+                        <select id="player-select">
+                            <option value="">Tout Jwè yo</option>
+                            <option value="Wilfrid Montilas">Wilfrid Montilas</option>
+                            <option value="Jean-Pierre Saint-Vil">Jean-Pierre Saint-Vil</option>
+                            <option value="Stevenson Guillaume">Stevenson Guillaume</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="metric-select">Metrik</label>
+                        <select id="metric-select">
+                            <option value="goals">Gòl</option>
+                            <option value="assists">Pas Désisif</option>
+                            <option value="passes">Pas</option>
+                            <option value="tackles">Tacle</option>
+                            <option value="shots">Tir</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="stat-value">142</div>
+                    <div class="stat-label">Gòl Total Sezon</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% pi wo pase sezon pase a</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="stat-value">2.8</div>
+                    <div class="stat-label">Mwayèn Gòl pa Match</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5% ogmantasyon</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Jwè ki Fè 5+ Gòl</div>
+                    <div class="stat-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>3 nouvo jwè</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stat-value">58%</div>
+                    <div class="stat-label">Viktwa Lakay</div>
+                    <div class="stat-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>2% bès</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Pèfòmans Ekip yo</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="team-performance">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="teamPerformanceChart" height="300"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Distribisyon Gòl pa Pozisyon</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="goals-by-position">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="goalsByPositionChart" height="300"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Evolisyon Gòl pa Jounen</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="goals-evolution">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="goalsEvolutionChart" height="300"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Efikasite Atak</h3>
+                        <div class="chart-actions">
+                            <button class="chart-btn" data-chart="attack-efficiency">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <canvas id="attackEfficiencyChart" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Advanced Analytics -->
+            <div class="analytics-section">
+                <h2 class="section-title"><i class="fas fa-chart-pie"></i> Analiz Detaye</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4><i class="fas fa-crosshairs"></i> Presizyon Tir</h4>
+                        <div class="metric-list">
+                            <div class="metric-item">
+                                <span class="metric-name">Tir Total</span>
+                                <span class="metric-value">428</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Tir Cadré</span>
+                                <span class="metric-value">156</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Pousantaj Reyisit</span>
+                                <span class="metric-value">36.4%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Gòl pa Tir</span>
+                                <span class="metric-value">0.33</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4><i class="fas fa-shield-alt"></i> Pèfòmans Defansif</h4>
+                        <div class="metric-list">
+                            <div class="metric-item">
+                                <span class="metric-name">Tacle Total</span>
+                                <span class="metric-value">892</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Tacle Reyisi</span>
+                                <span class="metric-value">634</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Entèsepsyon</span>
+                                <span class="metric-value">445</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Fòt</span>
+                                <span class="metric-value">287</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h4><i class="fas fa-chess-board"></i> Kontwòl Match</h4>
+                        <div class="metric-list">
+                            <div class="metric-item">
+                                <span class="metric-name">Posesyon Mwayèn</span>
+                                <span class="metric-value">52.3%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Pas Total</span>
+                                <span class="metric-value">12,845</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Pas Reyisi</span>
+                                <span class="metric-value">78.2%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Dribble Reyisi</span>
+                                <span class="metric-value">42.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Comparison -->
+            <div class="comparison-section">
+                <h2 class="section-title"><i class="fas fa-user-friends"></i> Konparezon Jwè Avanse</h2>
+                <div class="comparison-controls">
+                    <div class="form-group">
+                        <label for="player1-select">Jwè 1</label>
+                        <select id="player1-select">
+                            <option value="Wilfrid Montilas">Wilfrid Montilas</option>
+                            <option value="Jean-Pierre Saint-Vil">Jean-Pierre Saint-Vil</option>
+                            <option value="Stevenson Guillaume">Stevenson Guillaume</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="player2-select">Jwè 2</label>
+                        <select id="player2-select">
+                            <option value="Jean-Pierre Saint-Vil">Jean-Pierre Saint-Vil</option>
+                            <option value="Wilfrid Montilas">Wilfrid Montilas</option>
+                            <option value="Stevenson Guillaume">Stevenson Guillaume</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="comparison-metric">Metrik Konparezon</label>
+                        <select id="comparison-metric">
+                            <option value="all">Tout Metrik yo</option>
+                            <option value="offensive">Ofansif</option>
+                            <option value="defensive">Defansif</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="comparison-charts">
+                    <div class="chart-container">
+                        <canvas id="playerComparisonChart" height="400"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="playerRadarChart" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Analysis -->
+            <div class="team-analysis">
+                <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Analiz Ekip Detaye</h2>
+                <div class="team-stats">
+                    <div class="team-stat">
+                        <div class="team-stat-value">Violette AC</div>
+                        <div class="team-stat-label">Ekip ki Pi Fò</div>
+                    </div>
+                    <div class="team-stat">
+                        <div class="team-stat-value">78%</div>
+                        <div class="team-stat-label">Pousantaj Pases Reyisi</div>
+                    </div>
+                    <div class="team-stat">
+                        <div class="team-stat-value">2.1</div>
+                        <div class="team-stat-label">Gòl pa Match</div>
+                    </div>
+                    <div class="team-stat">
+                        <div class="team-stat-value">15</div>
+                        <div class="team-stat-label">Jwè ki Fè Gòl</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>StatFoot HAITI</h4>
+                    <p>Platfòm ofisyèl pou estatistik Chanpyona Nasyonal 1re Division an Ayiti.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Lyen Enpòtan</h4>
+                    <ul>
+                        <li><a href="index.html">Dakèy</a></li>
+                        <li><a href="matches.html">Match</a></li>
+                        <li><a href="classement.html">Klasman</a></li>
+                        <li><a href="stats.html">Estatistik</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@statfoothaiti.ht</li>
+                        <li><i class="fas fa-phone"></i> +509 35666317</li>
+                        <li><i class="fas fa-map-marker-alt"></i>  Cap-Haïtien, Ayiti</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enfòmasyon</h4>
+                    <ul>
+                        <li><a href="#">Sou Nou</a></li>
+                        <li><a href="#">Règman</a></li>
+                        <li><a href="#">Politik Konfidansyalite</a></li>
+                        <li><a href="#">Kondisyon Itilizasyon</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 StatFoot Haiti. Tout dwa rezève.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-menu').classList.toggle('show');
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const messageEl = document.getElementById('notification-message');
+            
+            messageEl.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // Export modal
+        const exportBtn = document.getElementById('exportBtn');
+        const exportModal = document.getElementById('exportModal');
+        const modalClose = document.querySelector('.modal-close');
+        const exportOptions = document.querySelectorAll('.export-option');
+        
+        exportBtn.addEventListener('click', () => {
+            exportModal.style.display = 'flex';
+        });
+        
+        modalClose.addEventListener('click', () => {
+            exportModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === exportModal) {
+                exportModal.style.display = 'none';
+            }
+        });
+        
+        exportOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                exportOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        // Favorite teams
+        const favoriteTeams = document.querySelectorAll('.favorite-team');
+        
+        favoriteTeams.forEach(team => {
+            team.addEventListener('click', () => {
+                favoriteTeams.forEach(t => t.classList.remove('active'));
+                team.classList.add('active');
+                
+                const teamValue = team.getAttribute('data-team');
+                if (teamValue === 'all') {
+                    document.getElementById('team-select').value = '';
+                } else {
+                    document.getElementById('team-select').value = teamValue;
+                }
+                
+                updateCharts();
+                showNotification(`Filtre ajoute pou: ${teamValue === 'all' ? 'Tout Ekip yo' : teamValue}`);
+            });
+        });
+
+        // Loading indicator
+        function showLoading() {
+            document.getElementById('loadingIndicator').style.display = 'block';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+        }
+
+        // Real-time indicator
+        function toggleRealTimeIndicator(show) {
+            document.getElementById('realTimeIndicator').style.display = show ? 'flex' : 'none';
+        }
+
+        // Enhanced filter functionality
+        document.getElementById('team-select').addEventListener('change', updateCharts);
+        document.getElementById('season-select').addEventListener('change', updateCharts);
+        document.getElementById('player-select').addEventListener('change', updateCharts);
+        document.getElementById('metric-select').addEventListener('change', updateCharts);
+        document.getElementById('player1-select').addEventListener('change', updateComparison);
+        document.getElementById('player2-select').addEventListener('change', updateComparison);
+        document.getElementById('comparison-metric').addEventListener('change', updateComparison);
+
+        function updateCharts() {
+            showLoading();
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real application, this would fetch new data and update charts
+                console.log('Updating charts with new filters...');
+                
+                // Show notification
+                const team = document.getElementById('team-select').value || 'Tout Ekip yo';
+                const season = document.getElementById('season-select').value;
+                showNotification(`Graf yo mete ajou ak filtre: ${team} - ${season}`);
+                
+                hideLoading();
+                
+                // Simulate real-time data
+                toggleRealTimeIndicator(true);
+            }, 1500);
+        }
+
+        function updateComparison() {
+            const player1 = document.getElementById('player1-select').value;
+            const player2 = document.getElementById('player2-select').value;
+            
+            showNotification(`Konparezon mete ajou: ${player1} vs ${player2}`);
+            
+            // In a real application, this would update player comparison charts
+            console.log('Updating player comparison...');
+        }
+
+        // Enhanced export functionality
+        document.getElementById('refreshBtn').addEventListener('click', function() {
+            showLoading();
+            showNotification('Done yo ap rafrechi...', 'info');
+            
+            setTimeout(() => {
+                hideLoading();
+                showNotification('Done yo rafrechi avèk siksè!', 'success');
+                location.reload();
+            }, 2000);
+        });
+
+        // URL parameters handling
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const player = params.get('player');
+            const team = params.get('team');
+            const metric = params.get('metric');
+            const season = params.get('season');
+            
+            if (player) {
+                document.getElementById('player-select').value = player;
+                showNotification(`Estatistik avanse pou: ${player}`);
+            }
+            
+            if (team) {
+                document.getElementById('team-select').value = team;
+                // Aktive ekip preferans la
+                document.querySelectorAll('.favorite-team').forEach(teamEl => {
+                    if (teamEl.getAttribute('data-team') === team) {
+                        teamEl.classList.add('active');
+                    } else {
+                        teamEl.classList.remove('active');
+                    }
+                });
+            }
+            
+            if (metric) {
+                document.getElementById('metric-select').value = metric;
+            }
+            
+            if (season) {
+                document.getElementById('season-select').value = season;
+            }
+            
+            // Mete ajou graf yo si gen paramèt
+            if (player || team || metric || season) {
+                setTimeout(updateCharts, 500);
+            }
+        }
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle URL parameters
+            getUrlParams();
+            
+            // Team Performance Chart
+            const teamCtx = document.getElementById('teamPerformanceChart').getContext('2d');
+            new Chart(teamCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Violette AC', 'AS Cavaly', 'Racing CH', 'Tempête FC', 'FICA', 'Baltimore'],
+                    datasets: [{
+                        label: 'Gòl',
+                        data: [15, 12, 10, 8, 6, 4],
+                        backgroundColor: 'rgba(26, 60, 110, 0.8)'
+                    }, {
+                        label: 'Pas Désisif',
+                        data: [10, 8, 7, 5, 4, 3],
+                        backgroundColor: 'rgba(213, 43, 30, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Pèfòmans Ofansif Ekip yo'
+                        }
+                    }
+                }
+            });
+
+            // Goals by Position Chart
+            const positionCtx = document.getElementById('goalsByPositionChart').getContext('2d');
+            new Chart(positionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Atakan', 'Milyè', 'Defansè', 'Gadyen'],
+                    datasets: [{
+                        data: [65, 25, 8, 2],
+                        backgroundColor: [
+                            'rgba(26, 60, 110, 0.8)',
+                            'rgba(213, 43, 30, 0.8)',
+                            'rgba(248, 195, 0, 0.8)',
+                            'rgba(40, 167, 69, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Distribisyon Gòl pa Pozisyon'
+                        }
+                    }
+                }
+            });
+
+            // Goals Evolution Chart
+            const evolutionCtx = document.getElementById('goalsEvolutionChart').getContext('2d');
+            new Chart(evolutionCtx, {
+                type: 'line',
+                data: {
+                    labels: ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7', 'J8'],
+                    datasets: [{
+                        label: 'Gòl Total',
+                        data: [12, 20, 28, 35, 42, 50, 58, 65],
+                        borderColor: 'rgba(26, 60, 110, 1)',
+                        backgroundColor: 'rgba(26, 60, 110, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Akimilasyon Gòl pa Jounen'
+                        }
+                    }
+                }
+            });
+
+            // Attack Efficiency Chart
+            const efficiencyCtx = document.getElementById('attackEfficiencyChart').getContext('2d');
+            new Chart(efficiencyCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Ekip yo',
+                        data: [
+                            {x: 15, y: 78, r: 15},
+                            {x: 12, y: 72, r: 12},
+                            {x: 10, y: 68, r: 10},
+                            {x: 8, y: 65, r: 8},
+                            {x: 6, y: 62, r: 6},
+                            {x: 4, y: 58, r: 4}
+                        ],
+                        backgroundColor: 'rgba(26, 60, 110, 0.6)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Efikasite Atak (Gòl vs Pousantaj Pas)'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Gòl: ${context.parsed.x}, Pas: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Gòl'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Pousantaj Pas Reyisi (%)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Player Comparison Chart
+            const comparisonCtx = document.getElementById('playerComparisonChart').getContext('2d');
+            new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Gòl', 'Pas Désisif', 'Tir', 'Pas Reyisi', 'Tacle', 'Dribble'],
+                    datasets: [{
+                        label: 'Wilfrid Montilas',
+                        data: [8, 2, 28, 85, 5, 12],
+                        backgroundColor: 'rgba(26, 60, 110, 0.8)'
+                    }, {
+                        label: 'Jean-Pierre Saint-Vil',
+                        data: [6, 1, 22, 78, 7, 8],
+                        backgroundColor: 'rgba(213, 43, 30, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // Player Radar Chart
+            const radarCtx = document.getElementById('playerRadarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Vitès', 'Fòs', 'Teknik', 'Presizyon', 'Fizik', 'Entèlijans'],
+                    datasets: [{
+                        label: 'Wilfrid Montilas',
+                        data: [85, 78, 92, 88, 82, 90],
+                        backgroundColor: 'rgba(26, 60, 110, 0.2)',
+                        borderColor: 'rgba(26, 60, 110, 1)',
+                        pointBackgroundColor: 'rgba(26, 60, 110, 1)'
+                    }, {
+                        label: 'Jean-Pierre Saint-Vil',
+                        data: [88, 82, 85, 90, 85, 87],
+                        backgroundColor: 'rgba(213, 43, 30, 0.2)',
+                        borderColor: 'rgba(213, 43, 30, 1)',
+                        pointBackgroundColor: 'rgba(213, 43, 30, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 50,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

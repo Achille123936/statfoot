@@ -1,0 +1,449 @@
+/* style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+    background-color: #0055aa;
+}
+
+.stats-header, .top-stats, .charts-section, .pricing-table, .addons-section, .player-search, .live-stats, .real-time-stats {
+    padding: 20px;
+    background-color: white;
+    margin: 20px auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.stat-card {
+    display: inline-block;
+    width: 30%;
+    margin-right: 3%;
+    background-color: #e9f1fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-card img {
+    width: 80px;
+    border-radius: 50%;
+}
+
+.chart-container {
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+.pricing-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+/* Score Alert */
+.score-alert {
+    background-color: #ffeb3b;
+    color: #000;
+    padding: 10px 20px;
+    margin: 10px auto;
+    width: fit-content;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    font-weight: bold;
+    animation: fadeInOut 5s ease-in-out forwards;
+}
+
+/* Animation alèt */
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    10%, 90% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Estatistik frap espesyal */
+#penaltyStats {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin: 1.5rem auto;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+#penaltyStats p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+/* Lis evènman match */
+#matchEvents {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 1rem;
+    margin: 2rem auto;
+    border-radius: 10px;
+    max-width: 600px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+#matchEvents h3 {
+    margin-bottom: 1rem;
+    color: #0c2d57;
+}
+
+#eventList {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+}
+
+#eventList li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: #333;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f7fa;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+    color: #0a3d62;
+}
+
+h2, h3 {
+    color: #1e3799;
+    margin-top: 30px;
+}
+
+label {
+    font-weight: bold;
+}
+
+select, input[type="number"], button {
+    padding: 8px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: #1e3799;
+    box-shadow: 0 0 5px rgba(30, 55, 153, 0.3);
+}
+
+button {
+    background-color: #1e3799;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #3c6382;
+}
+
+canvas {
+    display: block;
+    margin: 30px auto;
+    max-width: 90%;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+#chartContainer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    select, input[type="number"], button {
+        margin-right: 10px;
+    }
+
+    #chartContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #222;
+    line-height: 1.6;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  ul {
+    list-style: none;
+  }
+  
+  /* HEADER */
+  header {
+    background: #002d5a;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .logo img {
+    width: 50px;
+  }
+  .logo h1 {
+    font-size: 1.5rem;
+  }
+  .logo span {
+    color: #00d38d;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  nav ul li a {
+    color: white;
+    padding: 0.5rem 1rem;
+    transition: background 0.3s;
+  }
+  nav ul li a.active,
+  nav ul li a:hover {
+    background: #00d38d;
+    border-radius: 5px;
+  }
+  
+  /* SECTION HEADERS */
+  .stats-header {
+    background: #e5f8f3;
+    padding: 2rem;
+    text-align: center;
+  }
+  .stats-header h2 {
+    font-size: 2rem;
+    color: #002d5a;
+  }
+  .season-selector select {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  /* TOP STATS CARDS */
+  .top-stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    flex: 1 1 250px;
+    text-align: center;
+  }
+  .top-player img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+  }
+  .top-player h4 {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+  }
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+    color: #00b976;
+  }
+  .stat-value span {
+    font-weight: normal;
+    font-size: 0.9rem;
+  }
+  
+  /* CHARTS */
+  .charts-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 2rem;
+    justify-content: center;
+  }
+  .chart-container {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+  }
+  .chart-container h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #002d5a;
+  }
+  
+  /* PRICING SECTION */
+  .pricing-section {
+    background: #f1f8ff;
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+  .pricing-section h2 {
+    font-size: 2rem;
+    color: #002d5a;
+  }
+  .plan {
+    background: white;
+    margin: 2rem auto;
+    padding: 2rem;
+    max-width: 600px;
+    border-radius: 10px;
+    border: 2px solid #00b976;
+    text-align: left;
+  }
+  .plan h3 {
+    color: #00b976;
+  }
+  .plan p {
+    margin: 0.5rem 0;
+  }
+  .plan ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+  .plan ul li {
+    margin-bottom: 0.5rem;
+  }
+  .btn-abonn {
+    background: #00b976;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .btn-abonn:hover {
+    background: #008d5e;
+  }
+  
+  /* FAQ & PAYMENT */
+  .payment-info, .faq-section {
+    margin-top: 2rem;
+    background: #fff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul {
+      flex-direction: column;
+    }
+    .top-stats {
+      flex-direction: column;
+    }
+    .charts-section {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  

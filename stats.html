@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estatistik | StatFoot HAITI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Variables et reset */
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #d52b1e;
+            --accent: #f8c300;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f2a4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b32116;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Stats Header */
+        .stats-header {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .season-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .season-selector select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            min-width: 200px;
+        }
+
+        /* Top Stats */
+        .top-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .top-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .player-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            border: 4px solid var(--primary);
+        }
+
+        .top-player h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .top-player p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Stats Tables */
+        .stats-table {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--primary);
+        }
+
+        th {
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .player-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .player-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .position {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .goals {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* Player Comparison */
+        .player-comparison {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .comparison-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .comparison-select {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .comparison-select select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .comparison-chart-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 20px;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Login Section */
+        .login-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .login-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Add Stats Section */
+        .add-stats-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .stats-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* User Info */
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: #b32116;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .stats-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .comparison-controls {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 30px 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .top-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Logo.png">
+                <h1>STATFOOT <span>HAITI</span></h1>
+            </div>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dakèy</a></li>
+                    <li><a href="matches.html"><i class="fas fa-calendar-alt"></i> Match</a></li>
+                    <li><a href="classement.html"><i class="fas fa-table"></i> Klasman</a></li>
+                    <li><a href="stats.html" class="active"><i class="fas fa-chart-bar"></i> Estatistik</a></li>
+                    <li><a href="equipes.html"><i class="fas fa-users"></i> Ekip</a></li>
+                    <li><a href="joueurs.html"><i class="fas fa-user"></i> Jwè</a></li>
+                    <li><a href="admin.html"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <div class="user-info" id="userInfo">
+                <span id="userName"></span>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Dekonekte
+                </button>
+            </div>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <div class="section-header">
+                <h1 class="section-title"><i class="fas fa-chart-bar"></i> Estatistik Chanpyona</h1>
+            </div>
+
+            <!-- Section de connexion -->
+            <div class="login-section" id="loginSection">
+                <h3><i class="fas fa-lock"></i> Konekte pou modifye done</h3>
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Non itilizatè</label>
+                        <input type="text" id="username" placeholder="Antre non itilizatè" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Modpas</label>
+                        <input type="password" id="password" placeholder="Antre modpas" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Konekte</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray);">
+                    Itilizatè otorize sèlman ka ajoute, modifye ak efase done jwè yo.
+                </p>
+            </div>
+
+            <!-- En-tête des statistiques -->
+            <div class="stats-header">
+                <h2 class="section-title"><i class="fas fa-chart-pie"></i> Estatistik Lig 1</h2>
+                <div class="season-selector">
+                    <label for="season-select">Sezon:</label>
+                    <select id="season-select">
+                        <option value="2023-2024">Sezon 2023-2024</option>
+                        <option value="2022-2023">Sezon 2022-2023</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Statistiques principales -->
+            <div class="top-stats">
+                <div class="stat-card">
+                    <h3><i class="fas fa-crown"></i> Top Buteur</h3>
+                    <div class="top-player">
+                        <div class="player-avatar">JM</div>
+                        <h4>Jean-Pierre Mondestin</h4>
+                        <p>Racing CH</p>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">gòl</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3><i class="fas fa-handshake"></i> Top Pasè</h3>
+                    <div class="top-player">
+                        <div class="player-avatar">RA</div>
+                        <h4>Ricardo Adé</h4>
+                        <p>Violette AC</p>
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">pas</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3><i class="fas fa-shield-alt"></i> Top Defansè</h3>
+                    <div class="top-player">
+                        <div class="player-avatar">JD</div>
+                        <h4>Jonel Désiré</h4>
+                        <p>AS Cavaly</p>
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">blokaj</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau des buteurs -->
+            <div class="stats-table">
+                <div class="table-header">
+                    <i class="fas fa-futbol"></i>
+                    <h3>Tablo Biteur Lig 1</h3>
+                </div>
+                <div class="table-container">
+                    <table id="buteursTable">
+                        <thead>
+                            <tr>
+                                <th>Poz</th>
+                                <th>Jwè</th>
+                                <th>Ekip</th>
+                                <th>Pozisyon</th>
+                                <th>Gòl</th>
+                                <th>Pas</th>
+                                <th>Match</th>
+                                <th>Mwayèn</th>
+                                <th id="adminActionsHeader" style="display: none;">Aksyon</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buteursTableBody">
+                            <!-- Les données seront chargées dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section d'ajout de statistiques -->
+            <div class="add-stats-section">
+                <div class="table-header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Ajoute Estatistik Jwè</h3>
+                </div>
+                <form id="addStatsForm">
+                    <div class="stats-form-grid">
+                        <div class="form-group">
+                            <label for="newPlayerName">Non Jwè *</label>
+                            <input type="text" id="newPlayerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPlayerTeam">Ekip *</label>
+                            <select id="newPlayerTeam" required>
+                                <option value="">Chwazi Ekip</option>
+                                <option value="Racing CH">Racing CH</option>
+                                <option value="Violette AC">Violette AC</option>
+                                <option value="AS Cavaly">AS Cavaly</option>
+                                <option value="Tempête FC">Tempête FC</option>
+                                <option value="FICA">FICA</option>
+                                <option value="Baltimore SC">Baltimore SC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPlayerPosition">Pozisyon *</label>
+                            <select id="newPlayerPosition" required>
+                                <option value="">Chwazi Pozisyon</option>
+                                <option value="Atakan">Atakan</option>
+                                <option value="Milyè">Milyè</option>
+                                <option value="Defansè">Defansè</option>
+                                <option value="Gadyen">Gadyen</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newPlayerGoals">Kantite Gòl *</label>
+                            <input type="number" id="newPlayerGoals" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPlayerAssists">Kantite Pas Désisif *</label>
+                            <input type="number" id="newPlayerAssists" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPlayerMatches">Kantite Match *</label>
+                            <input type="number" id="newPlayerMatches" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Ajoute Estatistik yo
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> Reyajiste
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Comparaison de joueurs -->
+            <div class="player-comparison">
+                <div class="table-header">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Konparezon ant 2 jwè</h3>
+                </div>
+                <div class="comparison-controls">
+                    <div class="comparison-select">
+                        <select id="playerCompareA">
+                            <option value="">Chwazi Jwè A</option>
+                        </select>
+                    </div>
+                    <div class="comparison-select">
+                        <select id="playerCompareB">
+                            <option value="">Chwazi Jwè B</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="comparison-chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Gòl pa Jounen</h3>
+                    </div>
+                    <canvas id="goalsChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Pèfòmans Ekip yo</h3>
+                    </div>
+                    <canvas id="teamStatsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Panneau d'administration -->
+            <div class="admin-panel" id="adminPanel">
+                <div class="table-header">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Panèl Administratè</h3>
+                </div>
+                <p style="margin-bottom: 20px;">Ou ka ajoute, modifye ak efase done jwè yo isit la.</p>
+                
+                <div class="admin-controls">
+                    <button class="btn btn-primary" id="addPlayerBtn">
+                        <i class="fas fa-plus"></i> Ajoute Jwè
+                    </button>
+                    <button class="btn btn-success" id="refreshDataBtn">
+                        <i class="fas fa-sync-alt"></i> Rafrechi Done
+                    </button>
+                </div>
+                
+                <!-- Formulaire d'ajout/modification -->
+                <div class="add-stats-section" id="playerForm" style="display: none;">
+                    <div class="table-header">
+                        <i class="fas fa-user-edit"></i>
+                        <h3 id="formTitle">Ajoute Nouvo Jwè</h3>
+                    </div>
+                    <form id="playerDataForm">
+                        <input type="hidden" id="playerId">
+                        
+                        <div class="stats-form-grid">
+                            <div class="form-group">
+                                <label for="playerName">Non Jwè</label>
+                                <input type="text" id="playerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="playerTeam">Ekip</label>
+                                <select id="playerTeam" required>
+                                    <option value="">Chwazi Ekip</option>
+                                    <option value="Racing CH">Racing CH</option>
+                                    <option value="Violette AC">Violette AC</option>
+                                    <option value="AS Cavaly">AS Cavaly</option>
+                                    <option value="Tempête FC">Tempête FC</option>
+                                    <option value="FICA">FICA</option>
+                                    <option value="Baltimore SC">Baltimore SC</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="playerPosition">Pozisyon</label>
+                                <select id="playerPosition" required>
+                                    <option value="">Chwazi Pozisyon</option>
+                                    <option value="Atakan">Atakan</option>
+                                    <option value="Milyè">Milyè</option>
+                                    <option value="Defansè">Defansè</option>
+                                    <option value="Gadyen">Gadyen</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="playerGoals">Kantite Gòl</label>
+                                <input type="number" id="playerGoals" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="playerAssists">Kantite Pas</label>
+                                <input type="number" id="playerAssists" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="playerMatches">Kantite Match</label>
+                                <input type="number" id="playerMatches" min="0" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-save"></i> Anrejistre
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                <i class="fas fa-times"></i> Anule
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>StatFoot HAITI</h4>
+                    <p>Platfòm ofisyèl pou estatistik Chanpyona Nasyonal 1re Division an Ayiti.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Lyen Enpòtan</h4>
+                    <ul>
+                        <li><a href="index.html">Dakèy</a></li>
+                        <li><a href="matches.html">Match</a></li>
+                        <li><a href="classement.html">Klasman</a></li>
+                        <li><a href="stats.html">Estatistik</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@statfoothaiti.ht</li>
+                        <li><i class="fas fa-phone"></i> +509 35666317</li>
+                        <li><i class="fas fa-map-marker-alt"></i>  Cap-Haïtien, Ayiti</li>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enfòmasyon</h4>
+                    <ul>
+                        <li><a href="#">Sou Nou</a></li>
+                        <li><a href="#">Règman</a></li>
+                        <li><a href="#">Politik Konfidansyalite</a></li>
+                        <li><a href="#">Kondisyon Itilizasyon</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 StatFoot Haiti. Tout dwa rezève.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données des joueurs
+        let playersData = JSON.parse(localStorage.getItem('statfoot_players_data')) || {
+            "Jean-Pierre Mondestin": {
+                id: 1,
+                team: "Racing CH",
+                position: "Atakan",
+                goals: 8,
+                assists: 2,
+                matches: 5,
+                average: 1.6,
+                shots: 28,
+                passes: 142,
+                tackles: 5,
+                dribbles: 12,
+                interceptions: 3
+            },
+            "Stevenson Guillaume": {
+                id: 2,
+                team: "AS Cavaly",
+                position: "Atakan",
+                goals: 6,
+                assists: 1,
+                matches: 6,
+                average: 1.0,
+                shots: 22,
+                passes: 98,
+                tackles: 12,
+                dribbles: 8,
+                interceptions: 9
+            },
+            "Wilkens Georges": {
+                id: 3,
+                team: "Violette AC",
+                position: "Milyè",
+                goals: 5,
+                assists: 3,
+                matches: 5,
+                average: 1.0,
+                shots: 19,
+                passes: 115,
+                tackles: 7,
+                dribbles: 10,
+                interceptions: 5
+            },
+            "Ricardo Adé": {
+                id: 4,
+                team: "Violette AC",
+                position: "Milyè",
+                goals: 4,
+                assists: 7,
+                matches: 6,
+                average: 0.67,
+                shots: 18,
+                passes: 210,
+                tackles: 8,
+                dribbles: 15,
+                interceptions: 6
+            },
+            "Davidson Désiré": {
+                id: 5,
+                team: "Tempête FC",
+                position: "Defansè",
+                goals: 4,
+                assists: 2,
+                matches: 7,
+                average: 0.57,
+                shots: 15,
+                passes: 87,
+                tackles: 9,
+                dribbles: 7,
+                interceptions: 8
+            }
+        };
+
+        // État de l'application
+        let isLoggedIn = false;
+        let currentUser = null;
+        let nextPlayerId = 6;
+        let comparisonChart = null;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si l'utilisateur est déjà connecté
+            checkLoginStatus();
+            
+            // Charger les données des joueurs
+            loadPlayersData();
+            
+            // Initialiser les graphiques
+            initCharts();
+            
+            // Gestion du formulaire de connexion
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // Gestion du formulaire de joueur
+            document.getElementById('playerDataForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                savePlayer();
+            });
+            
+            // Gestion du formulaire d'ajout de statistiques
+            document.getElementById('addStatsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addPlayerStats();
+            });
+            
+            // Gestion des boutons
+            document.getElementById('addPlayerBtn').addEventListener('click', showAddForm);
+            document.getElementById('refreshDataBtn').addEventListener('click', refreshData);
+            document.getElementById('cancelBtn').addEventListener('click', hideForm);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Gestion du menu mobile
+            document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+                document.getElementById('main-menu').classList.toggle('show');
+            });
+            
+            // Gestion de la comparaison de joueurs
+            document.getElementById('playerCompareA').addEventListener('change', updateComparisonChart);
+            document.getElementById('playerCompareB').addEventListener('change', updateComparisonChart);
+        });
+
+        // Fonction pour vérifier le statut de connexion
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isLoggedIn = true;
+                updateUIForLogin();
+            }
+        }
+
+        // Fonction de connexion
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Vérification simple (en production, cela devrait être fait côté serveur)
+            if (username && password) {
+                currentUser = {
+                    name: username,
+                    role: 'admin'
+                };
+                
+                isLoggedIn = true;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUIForLogin();
+                
+                // Réinitialiser le formulaire
+                document.getElementById('loginForm').reset();
+            } else {
+                alert('Tanpri antre non itilizatè ak modpas.');
+            }
+        }
+
+        // Fonction de déconnexion
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUIForLogout();
+        }
+
+        // Mettre à jour l'interface après connexion
+        function updateUIForLogin() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('adminActionsHeader').style.display = 'table-cell';
+            
+            // Afficher les boutons d'action dans le tableau
+            const actionCells = document.querySelectorAll('.admin-action-cell');
+            actionCells.forEach(cell => {
+                cell.style.display = 'table-cell';
+            });
+        }
+
+        // Mettre à jour l'interface après déconnexion
+        function updateUIForLogout() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('adminActionsHeader').style.display = 'none';
+            
+            // Masquer les boutons d'action dans le tableau
+            const actionCells = document.querySelectorAll('.admin-action-cell');
+            actionCells.forEach(cell => {
+                cell.style.display = 'none';
+            });
+        }
+
+        // Fonction pour ajouter des statistiques de joueur
+        function addPlayerStats() {
+            const playerName = document.getElementById('newPlayerName').value;
+            const playerTeam = document.getElementById('newPlayerTeam').value;
+            const playerPosition = document.getElementById('newPlayerPosition').value;
+            const playerGoals = parseInt(document.getElementById('newPlayerGoals').value);
+            const playerAssists = parseInt(document.getElementById('newPlayerAssists').value);
+            const playerMatches = parseInt(document.getElementById('newPlayerMatches').value);
+            
+            // Vérifier si le joueur existe déjà
+            if (playersData[playerName]) {
+                alert('Jwè sa a egzije deja nan sistèm nan! Si w vle modifye, itilize panèl administratè a.');
+                return;
+            }
+            
+            // Ajouter le nouveau joueur
+            playersData[playerName] = {
+                id: nextPlayerId++,
+                team: playerTeam,
+                position: playerPosition,
+                goals: playerGoals,
+                assists: playerAssists,
+                matches: playerMatches,
+                average: parseFloat((playerGoals / playerMatches).toFixed(2)),
+                shots: Math.floor(playerGoals * 3.5),
+                passes: Math.floor(playerMatches * 23),
+                tackles: Math.floor(playerMatches * 1.5),
+                dribbles: Math.floor(playerMatches * 1.7),
+                interceptions: Math.floor(playerMatches * 1.2)
+            };
+            
+            // Sauvegarder dans localStorage
+            savePlayersData();
+            
+            // Recharger les données
+            loadPlayersData();
+            
+            // Mettre à jour les graphiques
+            updateComparisonChart();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('addStatsForm').reset();
+            
+            alert('Estatistik jwè a ajoute avèk siksè!');
+        }
+
+        // Sauvegarder les données des joueurs
+        function savePlayersData() {
+            localStorage.setItem('statfoot_players_data', JSON.stringify(playersData));
+        }
+
+        // Charger les données des joueurs dans le tableau
+        function loadPlayersData() {
+            const tableBody = document.getElementById('buteursTableBody');
+            tableBody.innerHTML = '';
+            
+            const playerSelectA = document.getElementById('playerCompareA');
+            const playerSelectB = document.getElementById('playerCompareB');
+            
+            // Vider les options existantes (sauf la première)
+            while (playerSelectA.children.length > 1) {
+                playerSelectA.removeChild(playerSelectA.lastChild);
+            }
+            while (playerSelectB.children.length > 1) {
+                playerSelectB.removeChild(playerSelectB.lastChild);
+            }
+            
+            // Trier les joueurs par nombre de buts (décroissant)
+            const sortedPlayers = Object.keys(playersData).sort((a, b) => {
+                return playersData[b].goals - playersData[a].goals;
+            });
+            
+            // Ajouter chaque joueur au tableau et aux menus déroulants
+            sortedPlayers.forEach((playerName, index) => {
+                const player = playersData[playerName];
+                
+                // Ajouter au tableau
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="position">${index + 1}</td>
+                    <td>
+                        <div class="player-cell">
+                            <div class="player-avatar-small">${playerName.charAt(0)}</div>
+                            ${playerName}
+                        </div>
+                    </td>
+                    <td>${player.team}</td>
+                    <td>${player.position}</td>
+                    <td class="goals">${player.goals}</td>
+                    <td>${player.assists}</td>
+                    <td>${player.matches}</td>
+                    <td>${player.average}</td>
+                    <td class="admin-action-cell" style="display: ${isLoggedIn ? 'table-cell' : 'none'}">
+                        <div class="admin-actions">
+                            <button class="btn btn-primary" onclick="editPlayer(${player.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-secondary" onclick="deletePlayer(${player.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+                
+                // Ajouter aux menus déroulants de comparaison
+                const optionA = document.createElement('option');
+                optionA.value = playerName;
+                optionA.textContent = playerName;
+                playerSelectA.appendChild(optionA);
+                
+                const optionB = document.createElement('option');
+                optionB.value = playerName;
+                optionB.textContent = playerName;
+                playerSelectB.appendChild(optionB);
+            });
+        }
+
+        // Afficher le formulaire d'ajout
+        function showAddForm() {
+            document.getElementById('formTitle').textContent = 'Ajoute Nouvo Jwè';
+            document.getElementById('playerId').value = '';
+            document.getElementById('playerName').value = '';
+            document.getElementById('playerTeam').value = '';
+            document.getElementById('playerPosition').value = '';
+            document.getElementById('playerGoals').value = '';
+            document.getElementById('playerAssists').value = '';
+            document.getElementById('playerMatches').value = '';
+            document.getElementById('playerForm').style.display = 'block';
+            document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Ajoute';
+        }
+
+        // Afficher le formulaire de modification
+        function editPlayer(playerId) {
+            const playerName = Object.keys(playersData).find(name => playersData[name].id === playerId);
+            if (playerName) {
+                const player = playersData[playerName];
+                
+                document.getElementById('formTitle').textContent = 'Modifye Jwè';
+                document.getElementById('playerId').value = player.id;
+                document.getElementById('playerName').value = playerName;
+                document.getElementById('playerTeam').value = player.team;
+                document.getElementById('playerPosition').value = player.position;
+                document.getElementById('playerGoals').value = player.goals;
+                document.getElementById('playerAssists').value = player.assists;
+                document.getElementById('playerMatches').value = player.matches;
+                document.getElementById('playerForm').style.display = 'block';
+                document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Modifye';
+            }
+        }
+
+        // Masquer le formulaire
+        function hideForm() {
+            document.getElementById('playerForm').style.display = 'none';
+        }
+
+        // Sauvegarder un joueur (ajout ou modification)
+        function savePlayer() {
+            const playerId = document.getElementById('playerId').value;
+            const playerName = document.getElementById('playerName').value;
+            const playerTeam = document.getElementById('playerTeam').value;
+            const playerPosition = document.getElementById('playerPosition').value;
+            const playerGoals = parseInt(document.getElementById('playerGoals').value);
+            const playerAssists = parseInt(document.getElementById('playerAssists').value);
+            const playerMatches = parseInt(document.getElementById('playerMatches').value);
+            
+            if (playerId) {
+                // Modification d'un joueur existant
+                const existingPlayerName = Object.keys(playersData).find(name => playersData[name].id === parseInt(playerId));
+                if (existingPlayerName) {
+                    // Supprimer l'ancienne entrée si le nom a changé
+                    if (existingPlayerName !== playerName) {
+                        delete playersData[existingPlayerName];
+                    }
+                    
+                    // Mettre à jour les données
+                    playersData[playerName] = {
+                        id: parseInt(playerId),
+                        team: playerTeam,
+                        position: playerPosition,
+                        goals: playerGoals,
+                        assists: playerAssists,
+                        matches: playerMatches,
+                        average: parseFloat((playerGoals / playerMatches).toFixed(2)),
+                        shots: playersData[existingPlayerName]?.shots || Math.floor(playerGoals * 3.5),
+                        passes: playersData[existingPlayerName]?.passes || Math.floor(playerMatches * 23),
+                        tackles: playersData[existingPlayerName]?.tackles || Math.floor(playerMatches * 1.5),
+                        dribbles: playersData[existingPlayerName]?.dribbles || Math.floor(playerMatches * 1.7),
+                        interceptions: playersData[existingPlayerName]?.interceptions || Math.floor(playerMatches * 1.2)
+                    };
+                }
+            } else {
+                // Ajout d'un nouveau joueur
+                playersData[playerName] = {
+                    id: nextPlayerId++,
+                    team: playerTeam,
+                    position: playerPosition,
+                    goals: playerGoals,
+                    assists: playerAssists,
+                    matches: playerMatches,
+                    average: parseFloat((playerGoals / playerMatches).toFixed(2)),
+                    shots: Math.floor(playerGoals * 3.5),
+                    passes: Math.floor(playerMatches * 23),
+                    tackles: Math.floor(playerMatches * 1.5),
+                    dribbles: Math.floor(playerMatches * 1.7),
+                    interceptions: Math.floor(playerMatches * 1.2)
+                };
+            }
+            
+            // Sauvegarder les données
+            savePlayersData();
+            
+            // Recharger les données
+            loadPlayersData();
+            
+            // Masquer le formulaire
+            hideForm();
+            
+            // Mettre à jour les graphiques
+            updateComparisonChart();
+        }
+
+        // Supprimer un joueur
+        function deletePlayer(playerId) {
+            if (confirm('Èske w sèten ou vle efase jwè sa a?')) {
+                const playerName = Object.keys(playersData).find(name => playersData[name].id === playerId);
+                if (playerName) {
+                    delete playersData[playerName];
+                    savePlayersData();
+                    loadPlayersData();
+                    updateComparisonChart();
+                }
+            }
+        }
+
+        // Rafraîchir les données
+        function refreshData() {
+            loadPlayersData();
+            updateComparisonChart();
+        }
+
+        // Initialiser les graphiques
+        function initCharts() {
+            // Graphique des buts par journée
+            const goalsCtx = document.getElementById('goalsChart').getContext('2d');
+            new Chart(goalsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7'],
+                    datasets: [{
+                        label: 'Gòl pa Jounen',
+                        data: [12, 8, 10, 9, 11, 7, 13],
+                        backgroundColor: 'rgba(26, 60, 110, 0.2)',
+                        borderColor: 'rgba(26, 60, 110, 1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Graphique des performances d'équipes
+            const teamCtx = document.getElementById('teamStatsChart').getContext('2d');
+            new Chart(teamCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Racing CH', 'Violette AC', 'AS Cavaly', 'FICA', 'Tempête FC', 'Baltimore SC'],
+                    datasets: [
+                        {
+                            label: 'Gòl',
+                            data: [15, 12, 8, 6, 5, 3],
+                            backgroundColor: 'rgba(213, 43, 30, 0.7)'
+                        },
+                        {
+                            label: 'Pas',
+                            data: [10, 14, 7, 5, 4, 2],
+                            backgroundColor: 'rgba(26, 60, 110, 0.7)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Mettre à jour le graphique de comparaison
+        function updateComparisonChart() {
+            const playerA = document.getElementById('playerCompareA').value;
+            const playerB = document.getElementById('playerCompareB').value;
+            
+            if (!playerA || !playerB) return;
+            
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            // Détruire l'ancien graphique s'il existe
+            if (comparisonChart) {
+                comparisonChart.destroy();
+            }
+            
+            comparisonChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Gòl', 'Pas Désisif', 'Tir', 'Pas', 'Tacle', 'Dribble', 'Entèsepsyon'],
+                    datasets: [
+                        {
+                            label: playerA,
+                            data: [
+                                playersData[playerA].goals,
+                                playersData[playerA].assists,
+                                playersData[playerA].shots,
+                                playersData[playerA].passes,
+                                playersData[playerA].tackles,
+                                playersData[playerA].dribbles,
+                                playersData[playerA].interceptions
+                            ],
+                            backgroundColor: 'rgba(26, 60, 110, 0.2)',
+                            borderColor: 'rgba(26, 60, 110, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(26, 60, 110, 1)'
+                        },
+                        {
+                            label: playerB,
+                            data: [
+                                playersData[playerB].goals,
+                                playersData[playerB].assists,
+                                playersData[playerB].shots,
+                                playersData[playerB].passes,
+                                playersData[playerB].tackles,
+                                playersData[playerB].dribbles,
+                                playersData[playerB].interceptions
+                            ],
+                            backgroundColor: 'rgba(213, 43, 30, 0.2)',
+                            borderColor: 'rgba(213, 43, 30, 1)',
+                            borderWidth: 2,
+                            pointBackgroundColor: 'rgba(213, 43, 30, 1)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            ticks: {
+                                stepSize: 5
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

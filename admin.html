@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | StatFoot HAITI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Variables et reset */
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #d52b1e;
+            --accent: #f8c300;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f2a4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b32116;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Admin Layout */
+        .admin-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Admin Menu */
+        .admin-menu {
+            background: var(--primary);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .admin-menu h3 {
+            padding: 0 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-menu ul {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-menu li {
+            margin-bottom: 5px;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.9);
+            transition: var(--transition);
+        }
+
+        .admin-menu a:hover, .admin-menu a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-right: 4px solid var(--accent);
+        }
+
+        /* Admin Content */
+        .admin-content {
+            background: white;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .recent-activity {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .activity-list {
+            margin-top: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .form-header h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--primary);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            color: white;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Filter & Export */
+        .filter-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            min-width: 200px;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: var(--shadow);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-menu {
+                display: none;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .admin-content {
+                padding: 20px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 30px 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-container {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+              <img src="logo.png" alt="Logo.png">
+                <h1>STATFOOT <span>HAITI</span></h1>
+            </div>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dakèy</a></li>
+                    <li><a href="matches.html"><i class="fas fa-calendar-alt"></i> Match</a></li>
+                    <li><a href="classement.html"><i class="fas fa-table"></i> Klasman</a></li>
+                    <li><a href="stats.html"><i class="fas fa-chart-bar"></i> Estatistik</a></li>
+                    <li><a href="equipes.html"><i class="fas fa-users"></i> Ekip</a></li>
+                    <li><a href="joueurs.html"><i class="fas fa-user"></i> Jwè</a></li>
+                    <li><a href="admin.html" class="active"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="admin-container">
+            <!-- Admin Menu -->
+            <aside class="admin-menu">
+                <h3><i class="fas fa-cog"></i> Meni Administratè</h3>
+                <ul>
+                    <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Tablodbò</a></li>
+                    <li><a href="#" data-section="matches"><i class="fas fa-calendar-alt"></i> Jere Match</a></li>
+                    <li><a href="#" data-section="teams"><i class="fas fa-users"></i> Jere Ekip</a></li>
+                    <li><a href="#" data-section="players"><i class="fas fa-user-edit"></i> Jere Jwè</a></li>
+                    <li><a href="#" data-section="stats"><i class="fas fa-chart-bar"></i> Estatistik Avanse</a></li>
+                    <li><a href="#" data-section="users"><i class="fas fa-users-cog"></i> Jere Itilizatè</a></li>
+                    <li><a href="stats-avanse.html">Estatistik Avanse</a></li>
+                </ul>
+            </aside>
+
+            <!-- Admin Content -->
+            <section class="admin-content">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="content-section active">
+                    <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Tablodbò Administratè</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Match Planifye</div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Ekip Aktif</div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Jwè Anrejistre</div>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Pwoblèm ki Dwe Rezoud</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3><i class="fas fa-history"></i> Aktivite Resan</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Nouvo jwè ajoute - Jean Pierre</div>
+                                    <div class="activity-time">2 minit de sa</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Match modifye - Violette vs Racing</div>
+                                    <div class="activity-time">15 minit de sa</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Rapò estatistik ajou</div>
+                                    <div class="activity-time">1 è de sa</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matches Section -->
+                <div id="matches-section" class="content-section">
+                    <div class="table-header">
+                        <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Jere Match</h2>
+                        <button class="btn btn-primary" id="add-match-btn">
+                            <i class="fas fa-plus"></i> Ajoute Match
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="matches-table">
+                            <thead>
+                                <tr>
+                                    <th>Dat</th>
+                                    <th>Ekip Lakay</th>
+                                    <th>Ekip Deyò</th>
+                                    <th>Rezilta</th>
+                                    <th>Estad</th>
+                                    <th>Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>18 Nov 2025</td>
+                                    <td>Racing CH</td>
+                                    <td>Baltimore SC</td>
+                                    <td>2 - 1</td>
+                                    <td>Stad Sylvio Cator</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>19 Nov 2025</td>
+                                    <td>Arcahaie FC</td>
+                                    <td>FICA</td>
+                                    <td>-</td>
+                                    <td>Parco Vincent</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Teams Section -->
+                <div id="teams-section" class="content-section">
+                    <div class="table-header">
+                        <h2 class="section-title"><i class="fas fa-users"></i> Jere Ekip</h2>
+                        <button class="btn btn-primary" id="add-team-btn">
+                            <i class="fas fa-plus"></i> Ajoute Ekip
+                        </button>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h3><i class="fas fa-plus-circle"></i> Ajoute Nouvo Ekip</h3>
+                        </div>
+                        <form id="form-ajoute-ekip">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nomEkip">Non Ekip</label>
+                                    <input type="text" id="nomEkip" name="nomEkip" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="kouleEkip">Koulè Ekip</label>
+                                    <input type="text" id="kouleEkip" name="kouleEkip" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="villeEkip">Vil</label>
+                                    <input type="text" id="villeEkip" name="villeEkip" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stadeEkip">Estad</label>
+                                    <input type="text" id="stadeEkip" name="stadeEkip" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Ajoute Ekip</button>
+                                <button type="reset" class="btn btn-secondary">Reyajiste</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="table-container">
+                        <h3>Lis Ekip yo</h3>
+                        <table id="teams-table">
+                            <thead>
+                                <tr>
+                                    <th>Ekip</th>
+                                    <th>Vil</th>
+                                    <th>Estad</th>
+                                    <th>Koulè</th>
+                                    <th>Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Violette AC</td>
+                                    <td>Pòtoprens</td>
+                                    <td>Stad Sylvio Cator</td>
+                                    <td>Violet ak Blan</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>AS Cavaly</td>
+                                    <td>Léogâne</td>
+                                    <td>Parco Vincent</td>
+                                    <td>Vèt ak Blan</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Players Section -->
+                <div id="players-section" class="content-section">
+                    <div class="table-header">
+                        <h2 class="section-title"><i class="fas fa-user-edit"></i> Jere Jwè</h2>
+                        <button class="btn btn-primary" id="add-player-btn">
+                            <i class="fas fa-plus"></i> Ajoute Jwè
+                        </button>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-header">
+                            <h3><i class="fas fa-user-plus"></i> Ajoute Nouvo Jwè</h3>
+                        </div>
+                        <form id="form-ajoute-jwe">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nomJwe">Non Jwè</label>
+                                    <input type="text" id="nomJwe" name="nomJwe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ekipJwe">Ekip</label>
+                                    <select id="ekipJwe" name="ekipJwe" required>
+                                        <option value="">Chwazi yon ekip</option>
+                                        <option value="Violette AC">Violette AC</option>
+                                        <option value="AS Cavaly">AS Cavaly</option>
+                                        <option value="Racing CH">Racing CH</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pozisyonJwe">Pozisyon</label>
+                                    <select id="pozisyonJwe" name="pozisyonJwe" required>
+                                        <option value="">Chwazi pozisyon</option>
+                                        <option value="Gadyen">Gadyen</option>
+                                        <option value="Defansè">Defansè</option>
+                                        <option value="Milyè">Milyè</option>
+                                        <option value="Atakan">Atakan</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="datNesansJwe">Dat Nesans</label>
+                                    <input type="date" id="datNesansJwe" name="datNesansJwe" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Ajoute Jwè</button>
+                                <button type="reset" class="btn btn-secondary">Reyajiste</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="filter-container">
+                        <select class="filter-select" id="teamFilter">
+                            <option value="">Filtre pa Ekip</option>
+                            <option value="Violette AC">Violette AC</option>
+                            <option value="AS Cavaly">AS Cavaly</option>
+                            <option value="Racing CH">Racing CH</option>
+                        </select>
+                        <select class="filter-select" id="positionFilter">
+                            <option value="">Filtre pa Pozisyon</option>
+                            <option value="Gadyen">Gadyen</option>
+                            <option value="Defansè">Defansè</option>
+                            <option value="Milyè">Milyè</option>
+                            <option value="Atakan">Atakan</option>
+                        </select>
+                    </div>
+
+                    <div class="export-buttons">
+                        <button class="btn btn-success" id="exportPdf">
+                            <i class="fas fa-file-pdf"></i> Ekspòte PDF
+                        </button>
+                        <button class="btn btn-success" id="exportExcel">
+                            <i class="fas fa-file-excel"></i> Ekspòte Excel
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="players-table">
+                            <thead>
+                                <tr>
+                                    <th>Non</th>
+                                    <th>Ekip</th>
+                                    <th>Pozisyon</th>
+                                    <th>Dat Nesans</th>
+                                    <th>Gòl</th>
+                                    <th>Aksyon</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Wilfrid Montilas</td>
+                                    <td>Violette AC</td>
+                                    <td>Atakan</td>
+                                    <td>15 Mars 1990</td>
+                                    <td>8</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Jean-Pierre Saint-Vil</td>
+                                    <td>Violette AC</td>
+                                    <td>Atakan</td>
+                                    <td>22 Jen 1992</td>
+                                    <td>6</td>
+                                    <td class="table-actions">
+                                        <button class="btn btn-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Additional sections for stats and users would go here -->
+            </section>
+        </div>
+    </main>
+
+    <!-- Match Modal -->
+    <div class="modal" id="match-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Ajoute Nouvo Match</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="match-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="match-date">Dat Match</label>
+                        <input type="date" id="match-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="match-time">Lè</label>
+                        <input type="time" id="match-time" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="home-team">Ekip Lakay</label>
+                        <select id="home-team" required>
+                            <option value="">Chwazi ekip lakay</option>
+                            <option value="Violette AC">Violette AC</option>
+                            <option value="AS Cavaly">AS Cavaly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="away-team">Ekip Deyò</label>
+                        <select id="away-team" required>
+                            <option value="">Chwazi ekip deyò</option>
+                            <option value="Racing CH">Racing CH</option>
+                            <option value="Baltimore SC">Baltimore SC</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="match-stadium">Estad</label>
+                    <select id="match-stadium" required>
+                        <option value="">Chwazi estad</option>
+                        <option value="Stad Sylvio Cator">Stad Sylvio Cator</option>
+                        <option value="Parco Vincent">Parco Vincent</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Ajoute Match</button>
+                    <button type="button" class="btn btn-secondary close-modal">Anile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 StatFoot Haiti. Tout dwa rezève.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-menu').classList.toggle('show');
+        });
+
+        // Admin navigation
+        document.querySelectorAll('.admin-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active menu item
+                document.querySelectorAll('.admin-menu a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section') + '-section';
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('match-modal');
+        const addMatchBtn = document.getElementById('add-match-btn');
+        const closeModal = document.querySelector('.close-modal');
+
+        addMatchBtn.addEventListener('click', function() {
+            modal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Form submissions
+        document.getElementById('form-ajoute-ekip').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Ekip ajoute avèk siksè!');
+            this.reset();
+        });
+
+        document.getElementById('form-ajoute-jwe').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Jwè ajoute avèk siksè!');
+            this.reset();
+        });
+
+        document.getElementById('match-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Match ajoute avèk siksè!');
+            modal.classList.remove('active');
+            this.reset();
+        });
+
+        // Export buttons
+        document.getElementById('exportPdf').addEventListener('click', function() {
+            alert('Fonksyon ekspòtasyon PDF pral ajoute pi ta');
+        });
+
+        document.getElementById('exportExcel').addEventListener('click', function() {
+            alert('Fonksyon ekspòtasyon Excel pral ajoute pi ta');
+        });
+    </script>
+</body>
+</html>

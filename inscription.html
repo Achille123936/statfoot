@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enskripsyon | StatFoot HAITI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Variables et reset */
+        :root {
+            --primary: #1a3c6e;
+            --secondary: #d52b1e;
+            --accent: #f8c300;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 40px 0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0f2a4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b32116;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Registration Section */
+        .registration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .registration-hero {
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .benefits-list {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .benefits-list i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        .registration-form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 60, 110, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .strength-weak {
+            color: var(--danger);
+        }
+
+        .strength-medium {
+            color: var(--warning);
+        }
+
+        .strength-strong {
+            color: var(--success);
+        }
+
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .terms-group input {
+            margin-top: 5px;
+        }
+
+        .terms-group label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.4;
+        }
+
+        .terms-group a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .registration-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .registration-hero {
+                order: 2;
+            }
+            
+            .registration-form-container {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-icon {
+                font-size: 6rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 30px 0;
+            }
+            
+            .registration-form-container {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Logo.png">
+                <h1>STATFOOT <span>HAITI</span></h1>
+            </div>
+            <nav>
+                <ul id="main-menu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dakèy</a></li>
+                    <li><a href="matches.html"><i class="fas fa-calendar-alt"></i> Match</a></li>
+                    <li><a href="classement.html"><i class="fas fa-table"></i> Klasman</a></li>
+                    <li><a href="stats.html"><i class="fas fa-chart-bar"></i> Estatistik</a></li>
+                    <li><a href="equipes.html"><i class="fas fa-users"></i> Ekip</a></li>
+                    <li><a href="joueurs.html"><i class="fas fa-user"></i> Jwè</a></li>
+                    <li><a href="admin.html"><i class="fas fa-lock"></i> Admin</a></li>
+                    <li><a href="inscription.html" class="active"><i class="fas fa-user-plus"></i> Enskripsyon</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="registration-container">
+                    <!-- Hero Section -->
+                    <div class="registration-hero">
+                        <div class="hero-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h1 class="hero-title">Vin Patisipe nan StatFoot</h1>
+                        <p class="hero-subtitle">Rejwenn kominote foutbòl ayisyen an epi suiv tout estatistik Lig 1 an tan reyèl</p>
+                        
+                        <div class="benefits-list">
+                            <h3 style="color: var(--primary); margin-bottom: 15px;">Avantaj ou pral jwenn:</h3>
+                            <ul>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Aksè a tout estatistik match yo an tan reyèl</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Notifikasyon sou rezilta ak nouvèl ekip ou</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Pèsonalizasyon preferans ekip ak jwè</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Patisipe nan sondaj ak diskisyon</span>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Konkou ak rekonpans espesyal</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div class="registration-form-container">
+                        <div class="form-header">
+                            <h2 class="form-title">Kreye Kont Ou</h2>
+                            <p class="form-subtitle">Antre enfòmasyon w yo pou kòmanse</p>
+                        </div>
+
+                        <form class="registration-form" id="registration-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">Non</label>
+                                    <input type="text" id="firstName" name="firstName" required placeholder="Antre non w">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Siyati</label>
+                                    <input type="text" id="lastName" name="lastName" required placeholder="Antre siyati w">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Adrès Imèl</label>
+                                <input type="email" id="email" name="email" required placeholder="egzanp@email.ht">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Nimewo Telefòn</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+509 XX XX XXXX">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="favoriteTeam">Ekip Prefere</label>
+                                <select id="favoriteTeam" name="favoriteTeam">
+                                    <option value="">Chwazi ekip w pi renmen an</option>
+                                    <option value="Violette AC">Violette AC</option>
+                                    <option value="AS Cavaly">AS Cavaly</option>
+                                    <option value="Racing CH">Racing CH</option>
+                                    <option value="Tempête FC">Tempête FC</option>
+                                    <option value="FICA">FICA</option>
+                                    <option value="Baltimore SC">Baltimore SC</option>
+                                    <option value="Arcahaie FC">Arcahaie FC</option>
+                                    <option value="AS Mirebalais">AS Mirebalais</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Modpas</label>
+                                <input type="password" id="password" name="password" required placeholder="Kreye yon modpas solid">
+                                <div class="password-strength" id="password-strength"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Konfime Modpas</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Antre modpas la ankò">
+                            </div>
+
+                            <div class="terms-group">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">
+                                    Mwen aksepte <a href="#">Kondisyon Itilizasyon</a> ak 
+                                    <a href="#">Politik Konfidansyalite</a> StatFoot Haiti
+                                </label>
+                            </div>
+
+                            <div class="terms-group">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <label for="newsletter">
+                                    Mwen vle resevwa nouvèl ak enfòmasyon sou foutbòl ayisyen
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Kreye Kont
+                            </button>
+                        </form>
+
+                        <div class="form-footer">
+                            <p>Deja gen yon kont? <a href="login.html">Konekte la</a></p>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div class="success-message" id="success-message">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2>Enskripsyon Reyisi!</h2>
+                            <p>Nou voye yon imèl konfimasyon bay <strong id="user-email"></strong></p>
+                            <p>Tanpri verifye imèl ou pou konplete enskripsyon an.</p>
+                            <button class="btn btn-secondary" onclick="resetForm()">
+                                <i class="fas fa-plus"></i> Ankò yon lòt enskripsyon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>StatFoot HAITI</h4>
+                    <p>Platfòm ofisyèl pou estatistik Chanpyona Nasyonal 1re Division an Ayiti.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Lyen Enpòtan</h4>
+                    <ul>
+                        <li><a href="index.html">Dakèy</a></li>
+                        <li><a href="matches.html">Match</a></li>
+                        <li><a href="classement.html">Klasman</a></li>
+                        <li><a href="stats.html">Estatistik</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@statfoothaiti.ht</li>
+                        <li><i class="fas fa-phone"></i> +509 35666317</li>
+                        <li><i class="fas fa-map-marker-alt"></i>  Cap-Haïtien, Ayiti</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enfòmasyon</h4>
+                    <ul>
+                        <li><a href="#">Sou Nou</a></li>
+                        <li><a href="#">Règman</a></li>
+                        <li><a href="#">Politik Konfidansyalite</a></li>
+                        <li><a href="#">Kondisyon Itilizasyon</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 StatFoot Haiti. Tout dwa rezève.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-menu').classList.toggle('show');
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthIndicator = document.getElementById('password-strength');
+            
+            if (password.length === 0) {
+                strengthIndicator.textContent = '';
+                return;
+            }
+            
+            let strength = 0;
+            let feedback = '';
+            
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            switch(strength) {
+                case 0:
+                case 1:
+                    feedback = 'Fèb';
+                    strengthIndicator.className = 'password-strength strength-weak';
+                    break;
+                case 2:
+                case 3:
+                    feedback = 'Mwayen';
+                    strengthIndicator.className = 'password-strength strength-medium';
+                    break;
+                case 4:
+                    feedback = 'Fò';
+                    strengthIndicator.className = 'password-strength strength-strong';
+                    break;
+            }
+            
+            strengthIndicator.textContent = `Fòs modpas: ${feedback}`;
+        });
+
+        // Form submission
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic validation
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            if (password !== confirmPassword) {
+                alert('Modpas yo pa koresponn! Tanpri verifye.');
+                return;
+            }
+            
+            if (!terms) {
+                alert('Ou dwe aksepte kondisyon itilizasyon yo.');
+                return;
+            }
+            
+            // Simulate successful registration
+            const email = document.getElementById('email').value;
+            document.getElementById('user-email').textContent = email;
+            
+            // Show success message
+            document.getElementById('registration-form').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // In a real application, you would send the data to a server here
+            console.log('Registration data:', {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: email,
+                phone: document.getElementById('phone').value,
+                favoriteTeam: document.getElementById('favoriteTeam').value
+            });
+        });
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('registration-form').reset();
+            document.getElementById('registration-form').style.display = 'flex';
+            document.getElementById('success-message').style.display = 'none';
+            document.getElementById('password-strength').textContent = '';
+        }
+    </script>
+</body>
+</html>
